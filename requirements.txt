@@ -1,0 +1,36 @@
+# Core Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Transcription
+whisperx @ git+https://github.com/m-bain/whisperX.git
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Speaker Diarization
+pyannote.audio==3.1.1
+pyannote.core==5.0.0
+
+# Audio Processing
+soundfile==0.12.1
+librosa==0.10.1
+pydub==0.25.1
+
+# LLM Integration
+httpx==0.26.0
+openai==1.10.0  # For OpenAI API compatibility
+
+# Database
+aiosqlite==0.19.0
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3
+black==24.1.1
+flake8==7.0.0

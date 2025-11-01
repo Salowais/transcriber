@@ -1,0 +1,13 @@
+installation:
+  version: 6.0.0-alpha.3
+  installDate: '2025-11-01T04:42:58.495Z'
+  lastUpdated: '2025-11-01T04:42:58.495Z'
+modules:
+  - core
+  - bmb
+  - bmm
+  - cis
+ides:
+  - claude-code
+  - opencode
+  - roo

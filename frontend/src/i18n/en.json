@@ -1,0 +1,33 @@
+{
+  "app": {
+    "title": "Transcriber"
+  },
+  "tabs": {
+    "dictation": "Dictation",
+    "meetings": "Meetings"
+  },
+  "dictation": {
+    "title": "Quick Dictation",
+    "description": "Press the hotkey to start speaking, release to transcribe",
+    "instructions": {
+      "title": "How to Use",
+      "step1": "Press and hold Ctrl+Shift+Space (or click the tray icon)",
+      "step2": "Speak clearly in English or Arabic",
+      "step3": "Release the hotkey - text will be inserted at your cursor"
+    },
+    "features": "✨ Features: AI tone adjustment, multi-language support, context-aware editing"
+  },
+  "meetings": {
+    "title": "Meeting Transcriptions",
+    "newMeeting": "New Meeting",
+    "empty": "No meetings yet. Click 'New Meeting' to start recording."
+  },
+  "status": {
+    "ready": "Ready",
+    "recording": "Recording...",
+    "transcribing": "Transcribing..."
+  },
+  "hotkey": {
+    "label": "Hotkey"
+  }
+}
