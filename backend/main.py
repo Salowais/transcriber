@@ -274,6 +274,117 @@ async def list_meetings(limit: int = 50, offset: int = 0):
         raise HTTPException(status_code=500, detail=f"Failed to list meetings: {str(e)}")
 
 
+# === Online Meeting Recording Endpoints ===
+
+@app.get("/online-meeting/devices")
+async def get_loopback_devices():
+    """
+    Get available system audio loopback devices
+
+    Returns:
+        List of loopback devices for recording online meetings
+    """
+    try:
+        from services.online_meeting_service import OnlineMeetingService
+
+        # Initialize online meeting service if not exists
+        online_meeting_service = OnlineMeetingService(
+            transcription_pipeline,
+            None,  # Diarizer not needed for device listing
+            None   # Database not needed for device listing
+        )
+
+        devices = online_meeting_service.get_available_devices()
+
+        return {"devices": devices}
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get devices: {str(e)}")
+
+
+@app.post("/online-meeting/start")
+async def start_online_meeting(
+    device_id: int,
+    title: Optional[str] = None,
+    language: Optional[str] = None
+):
+    """
+    Start recording online meeting from system audio
+
+    Args:
+        device_id: Loopback device ID
+        title: Meeting title (optional)
+        language: Expected language (auto-detect if None)
+
+    Returns:
+        Meeting ID and status
+    """
+    try:
+        from services.online_meeting_service import OnlineMeetingService
+
+        # Initialize online meeting service
+        global online_meeting_service
+        online_meeting_service = OnlineMeetingService(
+            transcription_pipeline,
+            None,  # Diarizer will be initialized later
+            None   # Database will be initialized later
+        )
+
+        meeting_id = await online_meeting_service.start_recording(
+            device_id=device_id,
+            title=title,
+            language=language
+        )
+
+        return {
+            "meeting_id": meeting_id,
+            "status": "recording"
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to start recording: {str(e)}")
+
+
+@app.post("/online-meeting/stop")
+async def stop_online_meeting():
+    """
+    Stop online meeting recording
+
+    Returns:
+        Meeting summary with stats
+    """
+    try:
+        summary = await online_meeting_service.stop_recording()
+
+        return {
+            "status": "completed",
+            **summary
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to stop recording: {str(e)}")
+
+
+@app.websocket("/ws/online-meeting/{meeting_id}")
+async def online_meeting_websocket(websocket: WebSocket, meeting_id: int):
+    """
+    WebSocket for real-time transcript updates
+
+    Args:
+        meeting_id: Active meeting ID
+    """
+    await websocket.accept()
+
+    try:
+        # TODO: Implement real-time transcript streaming
+        # For now, keep connection alive
+        while True:
+            await asyncio.sleep(1)
+
+    except WebSocketDisconnect:
+        pass
+
+
 if __name__ == "__main__":
     uvicorn.run(
         "main:app",

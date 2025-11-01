@@ -14,6 +14,7 @@ pyannote.core==5.0.0
 
 # Audio Processing
 soundfile==0.12.1
+sounddevice==0.4.6  # System audio capture (loopback)
 librosa==0.10.1
 pydub==0.25.1
 
