@@ -37,6 +37,10 @@ class Database:
                 title VARCHAR(255) NOT NULL,
                 duration_seconds INTEGER DEFAULT 0,
                 language VARCHAR(10),
+                recording_type VARCHAR(20) DEFAULT 'microphone',
+                audio_path VARCHAR(500),
+                source_application VARCHAR(100),
+                audio_device VARCHAR(200),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
@@ -91,6 +95,39 @@ class Database:
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        await self.db.commit()
+
+        # Apply schema migrations for existing databases
+        await self._apply_migrations()
+
+    async def _apply_migrations(self):
+        """Apply database schema migrations"""
+        # Check if recording_type column exists
+        cursor = await self.db.execute("PRAGMA table_info(meetings)")
+        columns = await cursor.fetchall()
+        column_names = [col[1] for col in columns]
+
+        # Add missing columns for online meeting recording
+        if 'recording_type' not in column_names:
+            await self.db.execute(
+                "ALTER TABLE meetings ADD COLUMN recording_type VARCHAR(20) DEFAULT 'microphone'"
+            )
+
+        if 'audio_path' not in column_names:
+            await self.db.execute(
+                "ALTER TABLE meetings ADD COLUMN audio_path VARCHAR(500)"
+            )
+
+        if 'source_application' not in column_names:
+            await self.db.execute(
+                "ALTER TABLE meetings ADD COLUMN source_application VARCHAR(100)"
+            )
+
+        if 'audio_device' not in column_names:
+            await self.db.execute(
+                "ALTER TABLE meetings ADD COLUMN audio_device VARCHAR(200)"
+            )
 
         await self.db.commit()
 
@@ -160,7 +197,9 @@ class Database:
             Meeting data or None
         """
         cursor = await self.db.execute(
-            "SELECT id, title, duration_seconds, language, created_at FROM meetings WHERE id = ?",
+            """SELECT id, title, duration_seconds, language, recording_type,
+                      audio_path, source_application, audio_device, created_at
+               FROM meetings WHERE id = ?""",
             (meeting_id,)
         )
         row = await cursor.fetchone()
@@ -173,7 +212,11 @@ class Database:
             "title": row[1],
             "duration_seconds": row[2],
             "language": row[3],
-            "created_at": row[4]
+            "recording_type": row[4],
+            "audio_path": row[5],
+            "source_application": row[6],
+            "audio_device": row[7],
+            "created_at": row[8]
         }
 
     async def create_meeting_segment(
@@ -255,7 +298,8 @@ class Database:
             List of meetings
         """
         cursor = await self.db.execute(
-            """SELECT id, title, duration_seconds, language, created_at
+            """SELECT id, title, duration_seconds, language, recording_type,
+                      audio_path, source_application, audio_device, created_at
                FROM meetings
                ORDER BY created_at DESC
                LIMIT ? OFFSET ?""",
@@ -269,7 +313,11 @@ class Database:
                 "title": row[1],
                 "duration_seconds": row[2],
                 "language": row[3],
-                "created_at": row[4]
+                "recording_type": row[4],
+                "audio_path": row[5],
+                "source_application": row[6],
+                "audio_device": row[7],
+                "created_at": row[8]
             }
             for row in rows
         ]
@@ -312,6 +360,24 @@ class Database:
             }
             for row in rows
         ]
+
+    async def execute(self, query: str, params=None):
+        """
+        Execute arbitrary SQL query
+
+        Args:
+            query: SQL query
+            params: Query parameters
+
+        Returns:
+            Cursor result
+        """
+        if params:
+            result = await self.db.execute(query, params)
+        else:
+            result = await self.db.execute(query)
+        await self.db.commit()
+        return result
 
     async def close(self):
         """Close database connection"""

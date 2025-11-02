@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mic, FileText, Settings, Languages } from 'lucide-react'
+import { Mic, FileText, Settings as SettingsIcon, Languages, Radio } from 'lucide-react'
+import OnlineMeetingRecorder from './components/OnlineMeetingRecorder'
+import DictationRecorder from './components/DictationRecorder'
+import MeetingList from './components/MeetingList'
+import MeetingViewer from './components/MeetingViewer'
+import Settings from './components/Settings'
 
 function App() {
   const { t, i18n } = useTranslation()
-  const [activeTab, setActiveTab] = useState<'dictation' | 'meetings'>('dictation')
+  const [activeTab, setActiveTab] = useState<'dictation' | 'meetings' | 'onlineMeeting'>('dictation')
+  const [selectedMeetingId, setSelectedMeetingId] = useState<number | null>(null)
+  const [showSettings, setShowSettings] = useState(false)
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'en' ? 'ar' : 'en'
@@ -34,10 +41,11 @@ function App() {
             </button>
 
             <button
+              onClick={() => setShowSettings(true)}
               className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               aria-label="Settings"
             >
-              <Settings className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+              <SettingsIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             </button>
           </div>
         </div>
@@ -74,6 +82,20 @@ function App() {
                 {t('tabs.meetings')}
               </div>
             </button>
+
+            <button
+              onClick={() => setActiveTab('onlineMeeting')}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+                activeTab === 'onlineMeeting'
+                  ? 'border-primary-600 text-primary-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Radio className="w-4 h-4" />
+                {t('tabs.onlineMeeting')}
+              </div>
+            </button>
           </nav>
         </div>
       </div>
@@ -81,9 +103,18 @@ function App() {
       {/* Main Content */}
       <main className="flex-1 overflow-auto">
         {activeTab === 'dictation' ? (
-          <DictationView />
+          <DictationRecorder />
+        ) : activeTab === 'meetings' ? (
+          selectedMeetingId !== null ? (
+            <MeetingViewer
+              meetingId={selectedMeetingId}
+              onClose={() => setSelectedMeetingId(null)}
+            />
+          ) : (
+            <MeetingList onSelectMeeting={setSelectedMeetingId} />
+          )
         ) : (
-          <MeetingsView />
+          <OnlineMeetingRecorder />
         )}
       </main>
 
@@ -94,86 +125,9 @@ function App() {
           <span>{t('hotkey.label')}: Ctrl+Shift+Space</span>
         </div>
       </footer>
-    </div>
-  )
-}
 
-// Dictation View Component
-function DictationView() {
-  const { t } = useTranslation()
-
-  return (
-    <div className="max-w-4xl mx-auto py-12 px-6">
-      <div className="text-center">
-        <div className="inline-flex items-center justify-center w-24 h-24 bg-primary-100 dark:bg-primary-900/20 rounded-full mb-6">
-          <Mic className="w-12 h-12 text-primary-600" />
-        </div>
-
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          {t('dictation.title')}
-        </h2>
-
-        <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-          {t('dictation.description')}
-        </p>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
-          <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
-            {t('dictation.instructions.title')}
-          </h3>
-
-          <ol className="text-left space-y-3 text-gray-700 dark:text-gray-300">
-            <li className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                1
-              </span>
-              <span>{t('dictation.instructions.step1')}</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                2
-              </span>
-              <span>{t('dictation.instructions.step2')}</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                3
-              </span>
-              <span>{t('dictation.instructions.step3')}</span>
-            </li>
-          </ol>
-        </div>
-
-        <div className="text-sm text-gray-500 dark:text-gray-400">
-          {t('dictation.features')}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Meetings View Component
-function MeetingsView() {
-  const { t } = useTranslation()
-
-  return (
-    <div className="max-w-6xl mx-auto py-8 px-6">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-          {t('meetings.title')}
-        </h2>
-
-        <button className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium">
-          {t('meetings.newMeeting')}
-        </button>
-      </div>
-
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
-        <div className="p-12 text-center text-gray-500 dark:text-gray-400">
-          <FileText className="w-16 h-16 mx-auto mb-4 opacity-50" />
-          <p>{t('meetings.empty')}</p>
-        </div>
-      </div>
+      {/* Settings Modal */}
+      <Settings isOpen={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   )
 }

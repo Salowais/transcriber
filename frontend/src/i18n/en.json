@@ -4,18 +4,38 @@
   },
   "tabs": {
     "dictation": "Dictation",
-    "meetings": "Meetings"
+    "meetings": "Meetings",
+    "onlineMeeting": "Online Meeting"
   },
   "dictation": {
     "title": "Quick Dictation",
     "description": "Press the hotkey to start speaking, release to transcribe",
     "instructions": {
       "title": "How to Use",
-      "step1": "Press and hold Ctrl+Shift+Space (or click the tray icon)",
+      "step1": "Choose your preferred recording mode (Push-to-talk or Click-to-record)",
       "step2": "Speak clearly in English or Arabic",
-      "step3": "Release the hotkey - text will be inserted at your cursor"
+      "step3": "Your transcribed text will appear below - copy or paste as needed"
     },
-    "features": "✨ Features: AI tone adjustment, multi-language support, context-aware editing"
+    "features": "✨ Features: AI tone adjustment, multi-language support, context-aware editing",
+    "recordingMode": "Recording Mode",
+    "pushToTalk": "Push to Talk",
+    "clickToRecord": "Click to Record",
+    "pushToTalkHint": "Press and hold the hotkey to record",
+    "startRecording": "Start Recording",
+    "stopRecording": "Stop Recording",
+    "recording": "Recording",
+    "processing": "Processing...",
+    "copyToClipboard": "Copy to Clipboard",
+    "copied": "Copied!",
+    "clear": "Clear",
+    "pasteToWindow": "Paste to Active Window",
+    "comingSoon": "Coming Soon",
+    "aiToneAdjustment": "AI Tone Adjustment",
+    "context": "Context (Optional)",
+    "contextPlaceholder": "e.g., 'professional email', 'casual message', 'technical documentation'",
+    "result": "Transcribed Text",
+    "emptyResult": "Your transcription will appear here...",
+    "audioLevel": "Audio Level"
   },
   "meetings": {
     "title": "Meeting Transcriptions",
@@ -29,5 +49,124 @@
   },
   "hotkey": {
     "label": "Hotkey"
+  },
+  "onlineMeeting": {
+    "title": "Record Online Meeting",
+    "description": "Capture audio from Zoom, Teams, Google Meet and transcribe in real-time",
+    "selectDevice": "Select Audio Source",
+    "startRecording": "Start Recording",
+    "stopRecording": "Stop Recording",
+    "recording": "Recording",
+    "liveTranscript": "Live Transcript",
+    "waitingForAudio": "Waiting for audio...",
+    "words": "Words",
+    "segments": "Segments",
+    "setup": "Setup",
+    "manualOverride": "Manual Recording",
+    "autoRecord": "Automatic Meeting Detection",
+    "autoRecordDescription": "Automatically start recording when audio is detected, stop after 5 minutes of silence",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "monitoring": "Monitoring",
+    "calibrate": "Calibrate",
+    "infoTitle": "How to use",
+    "info1": "Select your system audio device (Stereo Mix on Windows)",
+    "info2": "Enable automatic detection or start recording manually",
+    "info3": "Meeting will auto-transcribe and save when complete"
+  },
+  "meetingList": {
+    "title": "Meeting Recordings",
+    "loading": "Loading meetings...",
+    "empty": "No meetings yet. Record your first meeting from the 'Online Meeting' tab.",
+    "noResults": "No meetings found matching your search.",
+    "searchPlaceholder": "Search meetings by title or date...",
+    "sortByDate": "Sort by Date",
+    "sortByDuration": "Sort by Duration",
+    "sortByTitle": "Sort by Title",
+    "systemAudio": "System Audio",
+    "microphone": "Microphone",
+    "words": "words",
+    "delete": "Delete",
+    "confirmDelete": "Click again to confirm",
+    "pageInfo": "Page {{current}} of {{total}}"
+  },
+  "meetingViewer": {
+    "loading": "Loading meeting...",
+    "notFound": "Meeting not found",
+    "back": "Back to Meetings",
+    "export": "Export",
+    "exportPdfComingSoon": "PDF export coming soon!",
+    "audioPlayer": "Audio Player",
+    "audioLoaded": "Audio ready to play",
+    "noAudio": "No audio available",
+    "play": "Play",
+    "pause": "Pause",
+    "volume": "Volume",
+    "playbackSpeed": "Playback Speed",
+    "searchTranscript": "Search transcript...",
+    "noSegments": "No transcript segments found."
+  },
+  "settings": {
+    "title": "Settings",
+    "save": "Save Settings",
+    "cancel": "Cancel",
+    "saveSuccess": "Settings saved successfully",
+    "saveError": "Failed to save settings",
+    "testError": "Connection test failed",
+    "confirmClear": "Are you sure you want to delete recordings older than {{days}} days? This cannot be undone.",
+    "clearSuccess": "Deleted {{count}} recordings and freed {{space}}",
+    "tabs": {
+      "llm": "LLM Configuration",
+      "audio": "Audio",
+      "detection": "Auto-Detection",
+      "language": "Language",
+      "storage": "Storage",
+      "hotkey": "Hotkey"
+    },
+    "llm": {
+      "provider": "LLM Provider",
+      "apiKey": "API Key",
+      "apiKeyPlaceholder": "Enter your API key (optional for LM Studio)",
+      "baseUrl": "Base URL",
+      "modelName": "Model Name",
+      "testConnection": "Test Connection"
+    },
+    "audio": {
+      "sampleRate": "Sample Rate",
+      "quality": "Audio Quality",
+      "deviceNote": "Microphone and loopback devices are auto-detected at recording time"
+    },
+    "detection": {
+      "enabled": "Enable Auto-Detection by Default",
+      "threshold": "Detection Threshold",
+      "silenceTimeout": "Silence Timeout",
+      "minimumDuration": "Minimum Duration",
+      "minutes": "minutes",
+      "seconds": "seconds"
+    },
+    "language": {
+      "defaultLanguage": "Default Transcription Language",
+      "autoDetect": "Auto-detect",
+      "english": "English",
+      "arabic": "Arabic",
+      "uiLanguage": "UI Language",
+      "codeSwitching": "Enable Code-Switching Detection"
+    },
+    "storage": {
+      "audioLocation": "Audio File Location",
+      "defaultLocation": "Default (user data directory)",
+      "browse": "Browse",
+      "databaseLocation": "Database Location",
+      "usage": "Storage Usage",
+      "totalSize": "Total Size",
+      "audioFiles": "Audio Files",
+      "clearOld": "Clear Old Recordings",
+      "clear30Days": "Clear 30+ Days",
+      "clear90Days": "Clear 90+ Days"
+    },
+    "hotkey": {
+      "current": "Current Hotkey",
+      "comingSoon": "Hotkey customization coming soon. Currently using: Ctrl+Shift+Space"
+    }
   }
 }

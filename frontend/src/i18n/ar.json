@@ -4,18 +4,38 @@
   },
   "tabs": {
     "dictation": "الإملاء",
-    "meetings": "الاجتماعات"
+    "meetings": "الاجتماعات",
+    "onlineMeeting": "اجتماع عبر الإنترنت"
   },
   "dictation": {
     "title": "الإملاء السريع",
     "description": "اضغط على الاختصار للبدء في التحدث، ثم اتركه للتحويل",
     "instructions": {
       "title": "كيفية الاستخدام",
-      "step1": "اضغط مع الاستمرار على Ctrl+Shift+Space (أو انقر على أيقونة الدرج)",
+      "step1": "اختر وضع التسجيل المفضل لديك (اضغط للتحدث أو انقر للتسجيل)",
       "step2": "تحدث بوضوح بالعربية أو الإنجليزية",
-      "step3": "اترك الاختصار - سيتم إدراج النص عند المؤشر"
+      "step3": "سيظهر النص المنسوخ أدناه - انسخه أو الصقه حسب الحاجة"
     },
-    "features": "✨ المميزات: تعديل النبرة بالذكاء الاصطناعي، دعم متعدد اللغات، تحرير حسب السياق"
+    "features": "✨ المميزات: تعديل النبرة بالذكاء الاصطناعي، دعم متعدد اللغات، تحرير حسب السياق",
+    "recordingMode": "وضع التسجيل",
+    "pushToTalk": "اضغط للتحدث",
+    "clickToRecord": "انقر للتسجيل",
+    "pushToTalkHint": "اضغط مع الاستمرار على الاختصار للتسجيل",
+    "startRecording": "بدء التسجيل",
+    "stopRecording": "إيقاف التسجيل",
+    "recording": "جاري التسجيل",
+    "processing": "جاري المعالجة...",
+    "copyToClipboard": "نسخ إلى الحافظة",
+    "copied": "تم النسخ!",
+    "clear": "مسح",
+    "pasteToWindow": "لصق في النافذة النشطة",
+    "comingSoon": "قريباً",
+    "aiToneAdjustment": "تعديل النبرة بالذكاء الاصطناعي",
+    "context": "السياق (اختياري)",
+    "contextPlaceholder": "مثال: 'بريد إلكتروني رسمي'، 'رسالة غير رسمية'، 'توثيق تقني'",
+    "result": "النص المنسوخ",
+    "emptyResult": "سيظهر النسخ الخاص بك هنا...",
+    "audioLevel": "مستوى الصوت"
   },
   "meetings": {
     "title": "تفريغ الاجتماعات",
@@ -29,5 +49,124 @@
   },
   "hotkey": {
     "label": "اختصار لوحة المفاتيح"
+  },
+  "onlineMeeting": {
+    "title": "تسجيل اجتماع عبر الإنترنت",
+    "description": "التقط الصوت من Zoom أو Teams أو Google Meet وحوله إلى نص مباشرة",
+    "selectDevice": "اختر مصدر الصوت",
+    "startRecording": "بدء التسجيل",
+    "stopRecording": "إيقاف التسجيل",
+    "recording": "جاري التسجيل",
+    "liveTranscript": "النسخ المباشر",
+    "waitingForAudio": "في انتظار الصوت...",
+    "words": "كلمات",
+    "segments": "مقاطع",
+    "setup": "الإعداد",
+    "manualOverride": "التسجيل اليدوي",
+    "autoRecord": "الكشف التلقائي عن الاجتماع",
+    "autoRecordDescription": "بدء التسجيل تلقائيًا عند اكتشاف الصوت، والتوقف بعد 5 دقائق من الصمت",
+    "enabled": "مفعّل",
+    "disabled": "معطّل",
+    "monitoring": "المراقبة",
+    "calibrate": "معايرة",
+    "infoTitle": "كيفية الاستخدام",
+    "info1": "اختر جهاز صوت النظام (Stereo Mix على Windows)",
+    "info2": "فعّل الكشف التلقائي أو ابدأ التسجيل يدويًا",
+    "info3": "سيتم تحويل الاجتماع تلقائيًا وحفظه عند الانتهاء"
+  },
+  "meetingList": {
+    "title": "تسجيلات الاجتماعات",
+    "loading": "جاري تحميل الاجتماعات...",
+    "empty": "لا توجد اجتماعات بعد. سجل اجتماعك الأول من تبويب 'اجتماع عبر الإنترنت'.",
+    "noResults": "لم يتم العثور على اجتماعات مطابقة لبحثك.",
+    "searchPlaceholder": "ابحث في الاجتماعات حسب العنوان أو التاريخ...",
+    "sortByDate": "ترتيب حسب التاريخ",
+    "sortByDuration": "ترتيب حسب المدة",
+    "sortByTitle": "ترتيب حسب العنوان",
+    "systemAudio": "صوت النظام",
+    "microphone": "الميكروفون",
+    "words": "كلمة",
+    "delete": "حذف",
+    "confirmDelete": "انقر مرة أخرى للتأكيد",
+    "pageInfo": "صفحة {{current}} من {{total}}"
+  },
+  "meetingViewer": {
+    "loading": "جاري تحميل الاجتماع...",
+    "notFound": "الاجتماع غير موجود",
+    "back": "العودة إلى الاجتماعات",
+    "export": "تصدير",
+    "exportPdfComingSoon": "تصدير PDF قريبًا!",
+    "audioPlayer": "مشغل الصوت",
+    "audioLoaded": "الصوت جاهز للتشغيل",
+    "noAudio": "لا يوجد صوت متاح",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "volume": "مستوى الصوت",
+    "playbackSpeed": "سرعة التشغيل",
+    "searchTranscript": "بحث في النص...",
+    "noSegments": "لم يتم العثور على مقاطع نصية."
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "save": "حفظ الإعدادات",
+    "cancel": "إلغاء",
+    "saveSuccess": "تم حفظ الإعدادات بنجاح",
+    "saveError": "فشل حفظ الإعدادات",
+    "testError": "فشل اختبار الاتصال",
+    "confirmClear": "هل أنت متأكد من حذف التسجيلات الأقدم من {{days}} يومًا؟ لا يمكن التراجع عن هذا الإجراء.",
+    "clearSuccess": "تم حذف {{count}} تسجيل وتحرير {{space}}",
+    "tabs": {
+      "llm": "إعدادات نموذج اللغة",
+      "audio": "الصوت",
+      "detection": "الكشف التلقائي",
+      "language": "اللغة",
+      "storage": "التخزين",
+      "hotkey": "الاختصار"
+    },
+    "llm": {
+      "provider": "مزود نموذج اللغة",
+      "apiKey": "مفتاح API",
+      "apiKeyPlaceholder": "أدخل مفتاح API (اختياري لـ LM Studio)",
+      "baseUrl": "عنوان URL الأساسي",
+      "modelName": "اسم النموذج",
+      "testConnection": "اختبار الاتصال"
+    },
+    "audio": {
+      "sampleRate": "معدل العينة",
+      "quality": "جودة الصوت",
+      "deviceNote": "يتم اكتشاف الميكروفون وأجهزة الصوت تلقائيًا عند التسجيل"
+    },
+    "detection": {
+      "enabled": "تفعيل الكشف التلقائي افتراضيًا",
+      "threshold": "حد الكشف",
+      "silenceTimeout": "مهلة الصمت",
+      "minimumDuration": "الحد الأدنى للمدة",
+      "minutes": "دقائق",
+      "seconds": "ثواني"
+    },
+    "language": {
+      "defaultLanguage": "لغة النسخ الافتراضية",
+      "autoDetect": "اكتشاف تلقائي",
+      "english": "الإنجليزية",
+      "arabic": "العربية",
+      "uiLanguage": "لغة الواجهة",
+      "codeSwitching": "تفعيل كشف التبديل بين اللغات"
+    },
+    "storage": {
+      "audioLocation": "موقع ملفات الصوت",
+      "defaultLocation": "افتراضي (مجلد بيانات المستخدم)",
+      "browse": "استعراض",
+      "databaseLocation": "موقع قاعدة البيانات",
+      "usage": "استخدام التخزين",
+      "totalSize": "الحجم الإجمالي",
+      "audioFiles": "ملفات الصوت",
+      "clearOld": "مسح التسجيلات القديمة",
+      "clear30Days": "مسح 30+ يومًا",
+      "clear90Days": "مسح 90+ يومًا"
+    },
+    "hotkey": {
+      "current": "الاختصار الحالي",
+      "comingSoon": "تخصيص الاختصار قريبًا. الاختصار الحالي: Ctrl+Shift+Space"
+    }
   }
 }

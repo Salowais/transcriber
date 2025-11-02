@@ -11,9 +11,13 @@ from typing import Optional, Dict, Any, List
 import time
 from datetime import datetime
 
-from core.transcription import TranscriptionPipeline
+# Use mock transcription pipeline for testing
+# from core.transcription import TranscriptionPipeline
+from core.transcription_pipeline_mock import TranscriptionPipeline
 from core.llm_client import LLMClient
-from core.diarization import SpeakerDiarizer
+# Use mock diarization for testing
+# from core.diarization import SpeakerDiarizer
+from core.diarization_mock import SpeakerDiarizer
 from utils.database import Database
 
 
@@ -23,7 +27,8 @@ class MeetingService:
     def __init__(
         self,
         transcription_pipeline: TranscriptionPipeline,
-        llm_client: LLMClient
+        llm_client: LLMClient,
+        database: Database
     ):
         """
         Initialize meeting service
@@ -31,11 +36,12 @@ class MeetingService:
         Args:
             transcription_pipeline: WhisperX pipeline
             llm_client: LLM client (optional for meetings)
+            database: Database instance (injected)
         """
         self.pipeline = transcription_pipeline
         self.llm = llm_client
         self.diarizer = SpeakerDiarizer()
-        self.db = Database()
+        self.db = database
 
         # Active meetings (in-memory state)
         self.active_meetings: Dict[int, Dict[str, Any]] = {}
